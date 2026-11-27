@@ -1,5 +1,6 @@
 "use client"
 
+import { diaMes } from '@/lib/utils'
 import { useState, useEffect, useMemo, useCallback } from "react"
 import Link from "next/link"
 import { Dumbbell, Flame, PlayCircle, Settings, TrendingUp } from "lucide-react"
@@ -444,7 +445,7 @@ export default function TreinosPage() {
     const cutoffDate = new Date()
     cutoffDate.setDate(cutoffDate.getDate() - daysAgo)
     const cutoffStr = cutoffDate.toISOString().slice(0, 10)
-    return exercise.historico.filter((h) => h.data >= cutoffStr).map((h) => ({ data: h.data.slice(5), peso: h.peso, volume: h.volume_total }))
+    return exercise.historico.filter((h) => h.data >= cutoffStr).map((h) => ({ data: diaMes(h.data), peso: h.peso, volume: h.volume_total }))
   }, [progressionData, selectedExerciseForChart, progressionPeriod])
 
   const progressionStats = useMemo(() => {

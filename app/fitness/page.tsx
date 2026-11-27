@@ -1,5 +1,6 @@
 "use client"
 
+import { diaMes } from '@/lib/utils'
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import {
@@ -180,7 +181,7 @@ export default function FitnessPage() {
 
   const chartData = logs.slice(-14).map((log) => ({
     ...log,
-    dataFormatada: log.data.slice(5),
+    dataFormatada: diaMes(log.data), // a API devolve ISO com horário
   }))
 
   const ultimoRegistro = logs[logs.length - 1]

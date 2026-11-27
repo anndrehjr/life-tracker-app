@@ -1,5 +1,6 @@
 "use client"
 
+import { diaMes } from '@/lib/utils'
 import { useState, useEffect } from "react"
 import Link from "next/link"
 import { AlertCircle, UtensilsCrossed } from "lucide-react"
@@ -246,7 +247,7 @@ export default function NutritionContent() {
   const historyChartData = nutritionHistory
     .slice(0, 14)
     .reverse()
-    .map((day) => ({ data: day.data.slice(5), calorias: day.total_calorias, proteina: day.total_proteina, carbo: day.total_carbo, gordura: day.total_gordura }))
+    .map((day) => ({ data: diaMes(day.data), calorias: day.total_calorias, proteina: day.total_proteina, carbo: day.total_carbo, gordura: day.total_gordura }))
 
   const foodFrequency: Record<string, { nome: string; count: number; calorias: number }> = {}
   nutritionHistory.forEach((day) => {
